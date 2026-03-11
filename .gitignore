@@ -1,0 +1,32 @@
+# macOS
+.DS_Store
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Dependencies
+node_modules/
+dist/
+build/
+
+# Raycast build artifacts
+*.log
+.turbo/
+
+# Raycast
+.raycast/
+
+# Rust
+target/
+Cargo.lock
+
+# Environment
+.env
+.env.local

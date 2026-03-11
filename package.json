@@ -1,0 +1,41 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.schema.json",
+  "name": "fff-image",
+  "title": "FFF Image Browser",
+  "description": "Ultra-fast image browser with advanced fuzzy search",
+  "icon": "command-icon.png",
+  "author": "jeremie_alcaraz",
+  "license": "MIT",
+  "version": "0.1.0",
+  "commands": [
+    {
+      "name": "browse-images",
+      "title": "Browse Images",
+      "description": "Browse images with fuzzy search",
+      "mode": "view",
+      "icon": "command-icon.png"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "1.79.0",
+    "@raycast/utils": "^1.16.0"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^1.0.8",
+    "@types/node": "^20.11.0",
+    "@types/react": "^18.2.79",
+    "eslint": "^8.56.0",
+    "prettier": "^3.2.4",
+    "typescript": "^5.3.3"
+  },
+  "resolutions": {
+    "@types/react": "18.2.79"
+  },
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "publish": "npx @raycast/api@latest publish"
+  }
+}
