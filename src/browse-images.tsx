@@ -1,4 +1,13 @@
-import { Grid, Icon, Color } from "@raycast/api";
+import {
+  Grid,
+  Icon,
+  Color,
+  ActionPanel,
+  Action,
+  Clipboard,
+  showToast,
+  Toast,
+} from "@raycast/api";
 import React, { useState, useEffect } from "react";
 import { readdir } from "fs/promises";
 import { homedir } from "os";
@@ -14,6 +23,19 @@ const IMAGE_EXTENSIONS = [".jpg", ".jpeg", ".png", ".gif", ".webp"];
 export default function Command() {
   const [images, setImages] = useState<ImageFile[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+
+  async function pasteImageAtCursor(imagePath: string) {
+    try {
+      await Clipboard.paste({ file: imagePath });
+      await showToast({ style: Toast.Style.Success, title: "Image pasted" });
+    } catch (error) {
+      await showToast({
+        style: Toast.Style.Failure,
+        title: "Could not paste image",
+        message: error instanceof Error ? error.message : "Unknown error",
+      });
+    }
+  }
 
   useEffect(() => {
     async function loadImages() {
@@ -62,6 +84,18 @@ export default function Command() {
             key={image.path}
             content={{ source: image.path }}
             title={image.name}
+            actions={
+              <ActionPanel>
+                <Action
+                  title="Paste Image at Cursor"
+                  onAction={() => pasteImageAtCursor(image.path)}
+                />
+                <Action.CopyToClipboard
+                  title="Copy Image"
+                  content={{ file: image.path }}
+                />
+              </ActionPanel>
+            }
           />
         ))
       )}
