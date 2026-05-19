@@ -18,7 +18,7 @@ interface ImageFile {
   path: string;
 }
 
-const IMAGE_EXTENSIONS = [".jpg", ".jpeg", ".png", ".gif", ".webp"];
+const IMAGE_EXTENSIONS = [".jpg", ".jpeg", ".png", ".gif", ".webp", ".avif"];
 
 export default function Command() {
   const [images, setImages] = useState<ImageFile[]>([]);
